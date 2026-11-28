@@ -11,6 +11,7 @@
 
 # Python imports
 import re
+from html import unescape
 
 # Django imports
 from django.utils.html import strip_tags
@@ -31,7 +32,7 @@ def generate_plain_text_from_html(html_content):
     html_content = re.sub(r"<style[^>]*>.*?</style>", "", html_content, flags=re.DOTALL | re.IGNORECASE)
 
     # Strip HTML tags
-    text_content = strip_tags(html_content)
+    text_content = unescape(strip_tags(html_content))
 
     # Remove excessive empty lines
     text_content = re.sub(r"\n\s*\n\s*\n+", "\n\n", text_content)

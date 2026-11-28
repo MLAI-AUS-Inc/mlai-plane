@@ -218,6 +218,11 @@ depend on DigitalOcean's default-blocked SMTP ports. This is an opt-in Django
 email backend shared by the existing invitation, password-reset, notification,
 and test-email paths; no SMTP relay or database migration is needed.
 
+The MLAI Plane email layouts live in `apps/api/templates/emails/`. The shared
+layout adds the Roo mark and MLAI Plane wordmark. Button destinations also
+appear in the plain-text part. Run `python deploy/mlai/test-email-templates.py`
+to render every message locally with synthetic values.
+
 Prerequisites:
 
 1. Enable Email Sending on the MLAI Workers Paid account and onboard the sender

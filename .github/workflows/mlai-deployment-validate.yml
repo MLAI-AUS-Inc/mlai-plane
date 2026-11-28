@@ -7,6 +7,8 @@ on:
       - ".github/workflows/mlai-*.yml"
       - "apps/api/plane/authentication/**"
       - "apps/api/plane/utils/cloudflare_email.py"
+      - "apps/api/plane/utils/email.py"
+      - "apps/api/templates/emails/**"
       - "apps/api/plane/license/utils/instance_value.py"
       - "apps/api/plane/license/api/views/instance.py"
       - "apps/api/plane/settings/common.py"
@@ -18,6 +20,8 @@ on:
       - ".github/workflows/mlai-*.yml"
       - "apps/api/plane/authentication/**"
       - "apps/api/plane/utils/cloudflare_email.py"
+      - "apps/api/plane/utils/email.py"
+      - "apps/api/templates/emails/**"
       - "apps/api/plane/license/utils/instance_value.py"
       - "apps/api/plane/license/api/views/instance.py"
       - "apps/api/plane/settings/common.py"
@@ -40,6 +44,7 @@ jobs:
           python -m pip install Django==5.2.15 requests==2.33.0 djangorestframework==3.17.1 zxcvbn==4.4.28
           python deploy/mlai/test-cloudflare-email.py
           python deploy/mlai/test-authentication-email.py
+          python deploy/mlai/test-email-templates.py
           python deploy/mlai/test-email-deployment.py
       - name: Validate scripts
         run: bash -n deploy/mlai/run.sh
