@@ -1,6 +1,5 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"> 
-<html>
-    <p>This is a test email sent to verify if email configuration is working as expected in your Plane instance.</p>
-
-<p>Regards,</br> Team Plane </p>
-</html>
+{% extends "emails/base.html" %}
+{% block heading %}Plane email configuration test{% endblock %}
+{% block content %}
+<p style="margin:0;">This test checks that your MLAI Plane instance can deliver email.</p>
+{% endblock %}

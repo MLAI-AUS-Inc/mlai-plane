@@ -1,0 +1,8 @@
+{% if href and label %}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0 12px;">
+  <tr><td bgcolor="#4f3a75" style="background:#4f3a75;border-radius:8px;mso-padding-alt:12px 20px;">
+    <a href="{{ href }}" style="display:inline-block;padding:12px 20px;mso-padding-alt:0;color:#ffffff;text-decoration:none;font-size:15px;line-height:20px;font-weight:700;">{{ label }}</a>
+  </td></tr>
+</table>
+{% if show_url %}<p style="margin:12px 0 0;font-size:13px;color:#5e566d;">If the button doesn’t work, paste this link into your browser:<br><a href="{{ href }}" style="color:#4f3a75;word-break:break-all;overflow-wrap:anywhere;">{{ href }}</a></p>{% endif %}
+{% endif %}
